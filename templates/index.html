@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roast &amp; Rate | Coffee Rating Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="eyebrow">Community Brew Poll</span>
+                <h1>Roast &amp; Rate</h1>
+                <p class="subtitle">
+                    Cast your vote for your favourite handcrafted coffee. Every vote is saved live to our database.
+                </p>
+            </div>
+            <div class="total-votes-card" aria-live="polite">
+                <span class="total-votes-label">Total Votes Cast</span>
+                <strong id="total-votes" class="total-votes-value">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div id="status-banner" class="status-banner hidden" role="alert"></div>
+
+        <section class="section" aria-labelledby="menu-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="menu-heading">Vote for Your Favourite Coffee</h2>
+                    <p class="section-subtitle">Click a Vote button below to support your go-to cup.</p>
+                </div>
+            </div>
+
+            <div id="loading-state" class="loading-state" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Brewing coffee menu...</span>
+            </div>
+
+            <div id="coffee-grid" class="coffee-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section leaderboard-section" aria-labelledby="leaderboard-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="leaderboard-heading">Live Coffee Leaderboard</h2>
+                    <p class="section-subtitle">Ranked in real time by total community votes.</p>
+                </div>
+            </div>
+
+            <div id="leaderboard-loading" class="loading-state hidden" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Updating leaderboard...</span>
+            </div>
+
+            <ol id="leaderboard-list" class="leaderboard-list" aria-live="polite"></ol>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Coffee Rating Application &bull; Powered by Flask &amp; SQLite</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
